@@ -1,0 +1,368 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "API de Processamento de Áudio - ResumoTube",
+		"description": "Collection completa da API para processar áudio do YouTube com transcrição automática e envio por email.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "12345678"
+	},
+	"item": [
+		{
+			"name": "Root",
+			"item": [
+				{
+					"name": "Root - Verificar API",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Endpoint raiz para verificar se a API está funcionando."
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"API de Processamento de Áudio - V1\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Obter Versão",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/versao",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"versao"
+							]
+						},
+						"description": "Retorna a versão atual da API."
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/versao",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"versao"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"versao\": \"V1\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints básicos para verificação e informações da API."
+		},
+		{
+			"name": "Audio",
+			"item": [
+				{
+					"name": "Processar Áudio do YouTube",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n    \"email\": \"usuario@exemplo.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/audio/processar",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"audio",
+								"processar"
+							]
+						},
+						"description": "Inicia o processamento de áudio de uma URL do YouTube em background. O resultado será enviado por email quando o processamento for concluído.\n\n**Campos obrigatórios:**\n- `url`: URL válida do YouTube\n- `email`: Email válido para receber o resultado"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n    \"email\": \"usuario@exemplo.com\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/audio/processar",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"audio",
+										"processar"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Processamento iniciado. Voce receberao resultado por email em breve.\",\n    \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n    \"email\": \"usuario@exemplo.com\"\n}"
+						},
+						{
+							"name": "Validation Error",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"url\": \"url-invalida\",\n    \"email\": \"email-invalido\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{base_url}}/audio/processar",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"audio",
+										"processar"
+									]
+								}
+							},
+							"status": "Unprocessable Entity",
+							"code": 422,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"detail\": [\n        {\n            \"loc\": [\"body\", \"email\"],\n            \"msg\": \"value is not a valid email address\",\n            \"type\": \"value_error.email\"\n        }\n    ]\n}"
+						}
+					]
+				},
+				{
+					"name": "Listar URLs Processadas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/audio/?offset=0&limit=100",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"audio",
+								""
+							],
+							"query": [
+								{
+									"key": "offset",
+									"value": "0",
+									"description": "Número de registros para pular (paginação)"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Número máximo de registros a retornar (máx: 100)"
+								}
+							]
+						},
+						"description": "Lista todas as URLs do YouTube que foram processadas, incluindo os emails associados. Suporta paginação através dos parâmetros `offset` e `limit`.\n\n**Parâmetros de query:**\n- `offset`: Número de registros para pular (padrão: 0)\n- `limit`: Número máximo de registros a retornar (padrão: 100, máximo: 100)"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/audio/?offset=0&limit=100",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"audio",
+										""
+									],
+									"query": [
+										{
+											"key": "offset",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "100"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"url\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\",\n        \"email\": \"usuario@exemplo.com\"\n    },\n    {\n        \"id\": 2,\n        \"url\": \"https://www.youtube.com/watch?v=9bZkp7q19f0\",\n        \"email\": \"outro@exemplo.com\"\n    }\n]"
+						},
+						{
+							"name": "Empty List",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/audio/?offset=0&limit=100",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"audio",
+										""
+									],
+									"query": [
+										{
+											"key": "offset",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "100"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[]"
+						}
+					]
+				}
+			],
+			"description": "Endpoints para processamento de áudio do YouTube e gerenciamento de URLs processadas."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

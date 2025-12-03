@@ -1,0 +1,94 @@
+.api-version {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.version-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.version-number {
+  font-family: 'Courier New', monospace;
+  font-size: 0.9375rem;
+}
+
+.api-version.loading {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+.version-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.api-version.success {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.05) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: var(--color-success);
+}
+
+.api-version.success .version-icon {
+  color: var(--color-success);
+}
+
+.api-version.success .version-number {
+  color: var(--color-success);
+}
+
+.api-version.error {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: var(--color-error);
+}
+
+.api-version.error .version-icon {
+  color: var(--color-error);
+}
+
+@media (max-width: 480px) {
+  .api-version {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+  }
+
+  .version-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .version-number {
+    font-size: 0.875rem;
+  }
+}

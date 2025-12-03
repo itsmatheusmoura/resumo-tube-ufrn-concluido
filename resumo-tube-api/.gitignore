@@ -1,0 +1,117 @@
+# =========================
+# Python básico
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pdb
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+MANIFEST
+pip-wheel-metadata/
+
+# =========================
+# Ambientes virtuais
+# =========================
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+*.env
+
+# =========================
+# IDEs e editores
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# =========================
+# Logs e arquivos temporários
+# =========================
+*.log
+*.tmp
+*.bak
+*.old
+*.pid
+*.sqlite3
+nohup.out
+
+# =========================
+# Testes
+# =========================
+.coverage
+.tox/
+.nox/
+pytest_cache/
+htmlcov/
+coverage.xml
+
+# =========================
+# FastAPI / Uvicorn
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+uvicorn.log
+reload.pid
+
+# =========================
+# Cache e configs
+# =========================
+__pypackages__/
+.mypy_cache/
+.pytest_cache/
+.pyre/
+.dmypy.json
+.cache/
+*.lock
+
+# =========================
+# Repositórios de dados locais
+# =========================
+downloads/
+uploads/
+media/
+data/
+tmp/
+results/
+output/
+*.mp3
+*.mp4
+*.wav
+
+# =========================
+# Docker
+# =========================
+*.tar
+*.bak
+*.dockerfile
+.dockerignore
+docker-compose*.yml
+
+# =========================
+# Jupyter / Colab (caso use notebooks)
+# =========================
+.ipynb_checkpoints/
+*.ipynb
+*.ipynb.meta
+
+# =========================
+# Sistema operacional
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
